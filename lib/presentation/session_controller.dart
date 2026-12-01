@@ -24,11 +24,11 @@ class SessionController extends ChangeNotifier {
     required LocationFactory locationFactory,
     required AlarmSounder alarm,
     this.autoTick = true,
-  })  : _sessions = sessions,
-        _outbox = outbox,
-        _clockFactory = clockFactory,
-        _locationFactory = locationFactory,
-        _alarm = alarm;
+  })  : _sessions = sessions, // ignore: prefer_initializing_formals
+        _outbox = outbox, // ignore: prefer_initializing_formals
+        _clockFactory = clockFactory, // ignore: prefer_initializing_formals
+        _locationFactory = locationFactory, // ignore: prefer_initializing_formals
+        _alarm = alarm; // ignore: prefer_initializing_formals
 
   final SessionRepository _sessions;
   final OutboxService _outbox;
