@@ -72,6 +72,29 @@ void main() {
       expect(e.returnDuration.inSeconds, closeTo(15274, 60));
     });
 
+    test('NFR-02: one computation stays far below the 1 s refresh period', () {
+      final points = [
+        for (var i = 0; i < 180; i++)
+          TrackPoint(
+              latitude: 10 + i * 0.0005,
+              longitude: 106,
+              time: t0.add(Duration(seconds: 5 * i))),
+      ];
+      final now = points.last.time;
+      final watch = Stopwatch()..start();
+      for (var i = 0; i < 1000; i++) {
+        computeReturn(
+            originLat: 10,
+            originLon: 106,
+            current: points.last,
+            activity: ActivityType.hiking,
+            recentPoints: points,
+            now: now);
+      }
+      watch.stop();
+      expect(watch.elapsedMilliseconds, lessThan(500));
+    });
+
     test('slack is the time left before the user must turn around', () {
       const e = ReturnEstimate(
           distanceKm: 10, speedKmh: 10, returnDuration: Duration(hours: 1));
