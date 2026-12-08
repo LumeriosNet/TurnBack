@@ -9,7 +9,7 @@ import '../domain/models.dart';
 abstract final class Tokens {
   static const cream = Color(0xFFF5F7F2);
   static const forest = Color(0xFF2E5A27);
-  static const amber = Color(0xFFB26A00);
+  static const amber = Color(0xFF9A5B00);
   static const red = Color(0xFFC62828);
   static const darkRed = Color(0xFF7F0000);
 
