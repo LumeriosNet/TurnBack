@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- TurnBack logo: leave the start point, turn around, come back. Forest green #2E5A27 on cream #F5F7F2. -->
+  <rect width="1024" height="1024" rx="230" fill="#2E5A27"/>
+  <g fill="none" stroke="#F5F7F2" stroke-width="76" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M667 665V445a120 120 0 0 0-240 0v205"/>
+    <path d="M335 562l92 100 92-100"/>
+  </g>
+  <circle cx="667" cy="680" r="58" fill="#F5F7F2"/>
+</svg>
