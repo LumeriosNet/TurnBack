@@ -45,7 +45,7 @@ MANUAL = [
     ("TC-06", "FR-06", "Same session, wait until 60 s.",
      "Card turns red 'CHECK IN NOW', countdown 'Alert in' starts from 15:00, alarm sound loops. Nothing is received on the channel.", "{TC-06}", ""),
     ("TC-07", "FR-07", "Same session, wait until 75 s with the channel open in a browser.",
-     "Card shows 'ALERT SENT - delivered'. The browser shows the alert with coordinates and an 'Open map' link that opens OpenStreetMap.", "{TC-07}", ""),
+     "Card shows 'ALERT SENT - delivered'. The browser shows the alert with coordinates; its link opens OpenStreetMap at that position.", "{TC-07}", ""),
     ("TC-08", "FR-08, NFR-01", "Start a demo session, turn airplane mode on, wait for 'ALERT SENT', then turn airplane mode off.",
      "While offline: 'Alert queued - waiting for network'. Within 15 s after reconnection: 'Alert delivered', received once.", "{TC-08}", ""),
     ("TC-09", "FR-09", "(a) Tap I AM BACK before the deadline. (b) Tap I AM SAFE during the grace period. (c) Tap I AM SAFE after an alert.",
@@ -94,7 +94,7 @@ def build():
     return f"""
 <section class="cover">
   <p class="kicker">CO3043 - Mobile Application Development - HCMUT</p>
-  <h1>TurnBack</h1>
+  <img src='../logo.png' style='width:84px;margin-bottom:14px'><h1>TurnBack</h1>
   <p class="subtitle">Outdoor &amp; solo trip safety companion</p>
   <p class="subtitle2">Assignment 02 - Implementation Report</p>
   <table class="meta">
@@ -143,6 +143,8 @@ does not check in after the deadline and a grace period, sends the last known po
     ("CL-04", "Warning colour changed from #B26A00 to #9A5B00.", "The first amber gave a 4.24:1 contrast with white text, below the 4.5:1 required by NFR-07. The new value gives 5.43:1."),
     ("CL-05", "The demo mode closes a simulated session when the app restarts instead of resuming it (FR-13 applies to real sessions).", "A session on an accelerated clock cannot be resumed on the real clock without producing a meaningless state."),
     ("CL-06", "Check-in asks for confirmation only before the deadline.", "In the grace period every second counts and one tap must be enough; before the deadline an accidental tap would silently remove the protection."),
+    ("CL-07", "The alert no longer carries its own 'Open map' action button; the map link is only the click target of the notification.", "Found on the contact's phone: the ntfy app already adds 'open link' and 'copy link' buttons for the click target, in the phone's language. The extra English button did the same thing as 'open link' and mixed two languages."),
+    ("CL-08", "Application logo and adaptive launcher icon added.", "Not specified in A01; release polish using the existing palette (forest green, cream)."),
 ], ["6%", "44%", "50%"])}
 
 <h3>3.3 Changes between the proposal presentation (13 November) and the A01 baseline</h3>

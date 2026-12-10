@@ -1,3 +1,5 @@
+<img src="docs/logo.png" width="96" alt="TurnBack logo">
+
 # TurnBack
 
 Safety companion for people who hike, cycle or ride a motorbike **alone**.
