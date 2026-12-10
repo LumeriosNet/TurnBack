@@ -206,6 +206,9 @@ test/                            36 unit tests + in-memory fakes</pre>
 TODO means not executed yet; PARTIAL means some steps remain. Most cases were driven through <code>adb</code> and checked on screenshots and by reading the ntfy channel back.</p>
 {table(["Case", "Req.", "Steps", "Expected result", "Result"], manual, ["7%", "9%", "36%", "36%", "12%"])}
 
+<p><b>TC-08 in pictures</b> - the alert is produced while the phone is in airplane mode, waits in the outbox,
+and is delivered once the network is back:</p>
+{shots([("offline-queued", "Airplane mode: alert queued"), ("offline-delivered", "Network back: alert delivered")], width=170)}
 <h3>6.3 Defect found by the manual tests</h3>
 <p><b>History showed 0 GPS points (TC-12).</b> Sessions were saved with SQLite <code>INSERT OR REPLACE</code>, which
 deletes the existing row before inserting the new one; because <code>track_points</code> uses
