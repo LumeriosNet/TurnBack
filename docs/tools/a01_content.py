@@ -269,7 +269,7 @@ def build():
     return f"""
 <section class="cover">
   <p class="kicker">CO3043 - Mobile Application Development - HCMUT</p>
-  <h1>TurnBack</h1>
+  <img src='../logo.png' style='width:84px;margin-bottom:14px'><h1>TurnBack</h1>
   <p class="subtitle">Outdoor &amp; solo trip safety companion</p>
   <p class="subtitle2">Assignment 01 - Comprehensive Specification Document</p>
   <table class="meta">

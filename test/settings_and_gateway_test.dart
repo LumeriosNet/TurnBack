@@ -35,7 +35,7 @@ void main() {
       expect(json.containsKey('click'), isFalse);
     });
 
-    test('adds the map link as click target and action when present', () {
+    test('adds the map link as click target, without a duplicate action button', () {
       final json = NtfyGateway.toJson(OutboxMessage(
         topic: base.topic,
         title: base.title,
@@ -46,7 +46,7 @@ void main() {
         createdAt: base.createdAt,
       ));
       expect(json['click'], contains('openstreetmap.org'));
-      expect((json['actions'] as List).single['action'], 'view');
+      expect(json.containsKey('actions'), isFalse);
     });
   });
 }
