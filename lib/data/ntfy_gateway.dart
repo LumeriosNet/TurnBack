@@ -35,11 +35,9 @@ class NtfyGateway implements AlertGateway {
         'message': m.body,
         'priority': m.priority,
         'tags': m.tags,
+        // The map link is the click target: ntfy clients then offer their own
+        // "open link" / "copy link" buttons, in the recipient's language.
         if (m.clickUrl != null) 'click': m.clickUrl,
-        if (m.clickUrl != null)
-          'actions': [
-            {'action': 'view', 'label': 'Open map', 'url': m.clickUrl}
-          ],
       };
 
   @override
