@@ -281,8 +281,9 @@ def build():
   </table>
   <p class="note"><b>Use of AI tools.</b> This document and the application were produced with the assistance of
   an AI coding assistant (Claude Code, Anthropic), used for drafting text, generating diagrams and writing code
-  under the author's direction. The concept, scope, priorities and design trade-offs were decided by the author,
-  who reviewed the result. Details are given in the README of the repository.</p>
+  under the author's direction. The concept, its two mechanisms (Return Clock, dead man's switch), the persona,
+  the visual identity and the priorities are the author's own work, presented in class on 13 November 2026 before
+  implementation started. Details are given in the README of the repository.</p>
 </section>
 
 <h2>1. Problem analysis and requirements elicitation</h2>

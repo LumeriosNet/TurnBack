@@ -240,11 +240,15 @@ a browser. (3) Protection: Motorbike, +1 h, START. (4) About 26 s: amber TURN BA
 (6) 75 s: ALERT SENT, the browser shows the alert; open the map. (7) I AM SAFE: all-clear arrives. (8) History.</p>
 
 <h2>9. Use of AI tools</h2>
-<p>AI assistance was used extensively and is declared here as required by the course rules.</p>
+<p>AI assistance was used extensively and is declared here as required by the course rules. The split is
+simple: <b>the design is the author's, the implementation was delegated</b>. The concept, the two mechanisms
+(Return Clock and dead man's switch), the persona, the visual identity (palette, four tabs, 64 dp targets) and the
+feature priorities were defined by the author and presented in class on 13 November 2026, before any code existed.
+The application implements that design.</p>
 {table(["Aspect", "How AI (Claude Code, Anthropic) was used", "What the author did"], [
-    ("Scope and requirements", "Proposed simplifications and pointed out the main design flaw (phone-side alert).", "Chose the concept, the persona, the priorities and what to cut."),
+    ("Concept and product design", "None for the concept. Later proposed simplifications and pointed out the main design flaw (phone-side alert).", "Invented the concept and its two mechanisms, wrote the proposal, defined the persona and the visual identity, decided the priorities and what to cut."),
     ("Architecture", "Proposed the layered MVVM structure and the port interfaces.", "Validated the structure against chapter 4 of the course; reviewed the trade-offs recorded in the change log."),
-    ("Code and tests", "Wrote most of the Dart code and the unit tests.", "Directed the work, ran the application on his phone, reviewed the code to be able to explain it."),
+    ("Code and tests", "Wrote the Dart code and the unit tests.", "Did not write the code. Directed the work, tested the application on his phone, read the code to be able to explain it."),
     ("Documents", "Drafted the text and generated the diagrams from Python scripts in <code>docs/tools</code>.", "Reviewed and corrected the content."),
 ], ["18%", "42%", "40%"])}
 
