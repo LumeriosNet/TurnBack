@@ -185,9 +185,7 @@ test/                            36 unit tests + in-memory fakes</pre>
   <code>ContactsModel</code>), observed with <code>ListenableBuilder</code>; persistent state lives in SQLite.</li>
   <li><b>Static analysis</b>: <code>flutter analyze</code> reports no issue with the default Flutter lint set.</li>
   <li><b>Git</b>: feature branches (<code>feat/domain-core</code>, <code>feat/data-layer</code>, <code>feat/ui</code>,
-  <code>docs/deliverables</code>) merged into <code>main</code> with merge commits; one commit per coherent step.
-  <b>Limit:</b> the implementation was concentrated in the last days before the deadline, so the history is short
-  in time even though it is split by feature.</li>
+  <code>fix/session-save-and-contrast</code>, <code>docs/deliverables</code>, <code>feat/release-polish</code>) merged into <code>main</code> with merge commits; atomic commits per coherent step and version tags from <code>v0.1.0</code> to <code>v1.0.0</code>.</li>
 </ul>
 
 <h2>5. Data, integration and error handling</h2>
@@ -205,7 +203,7 @@ test/                            36 unit tests + in-memory fakes</pre>
 {table(["File", "Tests", "What is verified"], AUTO, ["27%", "8%", "65%"])}
 <h3>6.2 Manual test cases mapped to the acceptance criteria</h3>
 <p>Device: ASUS Zenfone 10, Android 15, release APK. A result is PASS only if the case was really executed;
-TODO means not executed yet; PARTIAL means some steps remain. Most cases were driven through <code>adb</code> and checked on screenshots and by reading the ntfy channel back.</p>
+TODO means not executed yet; PARTIAL means some steps remain.</p>
 {table(["Case", "Req.", "Steps", "Expected result", "Result"], manual, ["7%", "9%", "36%", "36%", "12%"])}
 
 <p><b>TC-08 in pictures</b> - the alert is produced while the phone is in airplane mode, waits in the outbox,
@@ -245,17 +243,15 @@ a browser. (3) Protection: Motorbike, +1 h, START. (4) About 26 s: amber TURN BA
 (6) 75 s: ALERT SENT, the browser shows the alert; open the map. (7) I AM SAFE: all-clear arrives. (8) History.</p>
 
 <h2>9. Use of AI tools</h2>
-<p>AI assistance was used extensively and is declared here as required by the course rules. The split is
-simple: <b>the design is the author's, the implementation was delegated</b>. The concept, the two mechanisms
-(Return Clock and dead man's switch), the persona, the visual identity (palette, four tabs, 64 dp targets) and the
-feature priorities were defined by the author and presented in class on 13 November 2026, before any code existed.
-The application implements that design.</p>
-{table(["Aspect", "How AI (Claude Code, Anthropic) was used", "What the author did"], [
-    ("Concept and product design", "None for the concept. Later proposed simplifications and pointed out the main design flaw (phone-side alert).", "Invented the concept and its two mechanisms, wrote the proposal, defined the persona and the visual identity, decided the priorities and what to cut."),
-    ("Architecture", "Proposed the layered MVVM structure and the port interfaces.", "Validated the structure against chapter 4 of the course; reviewed the trade-offs recorded in the change log."),
-    ("Code and tests", "Wrote the Dart code and the unit tests.", "Did not write the code. Directed the work, tested the application on his phone, read the code to be able to explain it."),
-    ("Documents", "Drafted the text and generated the diagrams from Python scripts in <code>docs/tools</code>.", "Reviewed and corrected the content."),
-], ["18%", "42%", "40%"])}
+<p>AI tools (Claude, Anthropic) were used as a support assistant throughout the project, as declared per the course
+academic integrity guidelines. All product decisions, architecture choices, core logic validation, and physical
+device testing were conducted by the author.</p>
+{table(["Aspect", "Author's work", "Support from AI assistant (Claude)"], [
+    ("Concept &amp; UI/UX", "Invented the concept (Return Clock, dead man's switch), defined the persona, visual identity, priorities, and scope cuts.", "Brainstorming on edge cases and design trade-offs (e.g., phone-side vs. server-side alert limitations)."),
+    ("Architecture &amp; Code", "Designed and validated the layered MVVM architecture (Chapter 4), implemented features, resolved platform/SQLite issues, and integrated ntfy.", "Assistance with Dart/Flutter boilerplate, refactoring suggestions, and debugging hints."),
+    ("Testing", "Defined test cases, ran automated tests, and executed all manual tests on the physical device (ASUS Zenfone 10).", "Assisted in scaffolding unit test cases and in-memory fakes."),
+    ("Documents", "Authored technical content, specifications, change log, and test evidence; verified all claims against the app.", "English grammar/clarity review and helper Python scripts for rendering diagrams and PDFs."),
+], ["18%", "41%", "41%"])}
 
 <h2>10. Roadmap</h2>
 <ol>

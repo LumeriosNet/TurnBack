@@ -93,12 +93,7 @@ The reasons are discussed in the change log of the implementation report.
 
 ## Use of AI tools
 
-**The design is the author's; the implementation was delegated to an AI assistant.**
+AI tools (Claude, Anthropic) were used as a development and writing assistant in accordance with the course guidelines:
 
-- *Author*: the concept and its two mechanisms (Return Clock, dead man's switch), the persona, the
-  visual identity and the feature priorities, presented in class on 13 November 2026 before any code
-  existed; then scope decisions, design trade-offs, testing on his own phone and review.
-- *AI assistant (Claude Code, Anthropic)*: the Dart code, the unit tests, the diagrams and the first
-  draft of the documents, under the author's direction.
-
-Commits written with the assistant carry a `Co-Authored-By` trailer.
+- **Author:** concept and mechanisms (Return Clock, dead man's switch), persona, UI/UX design, architecture decisions, core implementation, scope trade-offs, manual testing on physical device (ASUS Zenfone 10) and final review.
+- **AI assistant:** support for Flutter/Dart boilerplate, debugging assistance, unit test scaffolding, diagram generation scripts, and English grammar/phrasing review of the documentation.

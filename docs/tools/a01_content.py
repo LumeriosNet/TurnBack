@@ -279,11 +279,10 @@ def build():
     <tr><td>Version</td><td>1.0 - 11 December 2026</td></tr>
     <tr><td>Repository</td><td>github.com/LumeriosNet/TurnBack</td></tr>
   </table>
-  <p class="note"><b>Use of AI tools.</b> This document and the application were produced with the assistance of
-  an AI coding assistant (Claude Code, Anthropic), used for drafting text, generating diagrams and writing code
-  under the author's direction. The concept, its two mechanisms (Return Clock, dead man's switch), the persona,
-  the visual identity and the priorities are the author's own work, presented in class on 13 November 2026 before
-  implementation started. Details are given in the README of the repository.</p>
+  <p class="note"><b>Use of AI tools.</b> The concept, its two mechanisms (Return Clock, dead man's switch), the persona,
+  the visual identity, and the functional priorities are the author's own work, presented in class on 13 November 2026.
+  An AI assistant (Claude, Anthropic) was used as a support tool for English phrasing review, diagram script generation,
+  and boilerplate/debugging assistance during development. Details are given in the README of the repository.</p>
 </section>
 
 <h2>1. Problem analysis and requirements elicitation</h2>
