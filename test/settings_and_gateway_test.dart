@@ -7,7 +7,10 @@ void main() {
   group('AppSettings.isValidServer (NFR-06: HTTPS only)', () {
     test('accepts an https address', () {
       expect(AppSettings.isValidServer('https://ntfy.sh'), isTrue);
-      expect(AppSettings.isValidServer('https://ntfy.example.org:8443'), isTrue);
+      expect(
+        AppSettings.isValidServer('https://ntfy.example.org:8443'),
+        isTrue,
+      );
     });
     test('rejects http, empty and malformed addresses', () {
       expect(AppSettings.isValidServer('http://ntfy.sh'), isFalse);
@@ -33,20 +36,31 @@ void main() {
       expect(json['priority'], 5);
       expect(json['tags'], ['rotating_light', 'sos']);
       expect(json.containsKey('click'), isFalse);
-    });
-
-    test('adds the map link as click target, without a duplicate action button', () {
-      final json = NtfyGateway.toJson(OutboxMessage(
-        topic: base.topic,
-        title: base.title,
-        body: base.body,
-        priority: 5,
-        tags: base.tags,
-        clickUrl: 'https://www.openstreetmap.org/?mlat=1&mlon=2',
-        createdAt: base.createdAt,
-      ));
-      expect(json['click'], contains('openstreetmap.org'));
       expect(json.containsKey('actions'), isFalse);
     });
+
+    test(
+      'sends the map link as Open link and Copy link buttons, in English',
+      () {
+        const url = 'https://www.openstreetmap.org/?mlat=1&mlon=2';
+        final json = NtfyGateway.toJson(
+          OutboxMessage(
+            topic: base.topic,
+            title: base.title,
+            body: base.body,
+            priority: 5,
+            tags: base.tags,
+            clickUrl: url,
+            createdAt: base.createdAt,
+          ),
+        );
+        final actions = (json['actions'] as List).cast<Map<String, Object?>>();
+        expect(actions.map((a) => a['label']), ['Open link', 'Copy link']);
+        expect(actions[0], containsPair('url', url));
+        expect(actions[1], containsPair('value', url));
+        // No click target: ntfy would add its own translated buttons for it.
+        expect(json.containsKey('click'), isFalse);
+      },
+    );
   });
 }

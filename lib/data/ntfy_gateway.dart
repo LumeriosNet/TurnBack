@@ -19,7 +19,7 @@ class NtfyException implements Exception {
 
 class NtfyGateway implements AlertGateway {
   NtfyGateway({required this.serverUrl, http.Client? client})
-      : _client = client ?? http.Client();
+    : _client = client ?? http.Client();
 
   static const String defaultServer = 'https://ntfy.sh';
   static const Duration timeout = Duration(seconds: 8);
@@ -30,26 +30,36 @@ class NtfyGateway implements AlertGateway {
 
   /// JSON body of `POST {server}/` as specified by the ntfy publish API.
   static Map<String, Object?> toJson(OutboxMessage m) => {
-        'topic': m.topic,
-        'title': m.title,
-        'message': m.body,
-        'priority': m.priority,
-        'tags': m.tags,
-        // The map link is the click target: ntfy clients then offer their own
-        // "open link" / "copy link" buttons, in the recipient's language.
-        if (m.clickUrl != null) 'click': m.clickUrl,
-      };
+    'topic': m.topic,
+    'title': m.title,
+    'message': m.body,
+    'priority': m.priority,
+    'tags': m.tags,
+    // The map link is sent as two explicit action buttons, not as the
+    // "click" field: for a click target ntfy adds its own buttons, labelled
+    // in the reader's language, which mixed languages with our English text.
+    if (m.clickUrl != null)
+      'actions': [
+        {'action': 'view', 'label': 'Open link', 'url': m.clickUrl},
+        {'action': 'copy', 'label': 'Copy link', 'value': m.clickUrl},
+      ],
+  };
 
   @override
   Future<void> send(OutboxMessage message) async {
     final uri = Uri.parse(await serverUrl());
     final response = await _client
-        .post(uri,
-            headers: {'Content-Type': 'application/json'},
-            body: jsonEncode(toJson(message)))
+        .post(
+          uri,
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode(toJson(message)),
+        )
         .timeout(timeout);
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw NtfyException(response.statusCode, response.reasonPhrase ?? 'unknown');
+      throw NtfyException(
+        response.statusCode,
+        response.reasonPhrase ?? 'unknown',
+      );
     }
   }
 }
